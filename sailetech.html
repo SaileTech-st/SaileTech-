@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SaileTech: Segurança digital antes do ataque</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy-deep:#071527;
+    --navy:#0B1F3A;
+    --navy-light:#12294a;
+    --cyan:#00B4D8;
+    --cyan-dim:#00B4D855;
+    --gold:#F2A93B;
+    --text:#EDEFF2;
+    --text-muted:#93A8C0;
+    --line:#1E3352;
+    --radius:2px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--navy-deep);
+    color:var(--text);
+    font-family:'Inter',sans-serif;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3{
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:600;
+    letter-spacing:-0.01em;
+  }
+  .mono{
+    font-family:'JetBrains Mono',monospace;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+  }
+  a{color:inherit;text-decoration:none;}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px;}
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.01ms !important; transition-duration:0.01ms !important;}
+  }
+
+  /* ---------- NAV ---------- */
+  nav{
+    position:sticky;top:0;z-index:50;
+    background:rgba(7,21,39,0.85);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  nav .wrap{
+    display:flex;align-items:center;justify-content:space-between;
+    height:64px;
+  }
+  .logo{font-family:'Space Grotesk';font-weight:700;font-size:17px;letter-spacing:-0.02em;}
+  .logo span{color:var(--cyan);}
+  .nav-links{display:flex;gap:32px;font-size:14px;color:var(--text-muted);}
+  .nav-links a:hover{color:var(--cyan);}
+  .nav-cta{
+    font-family:'JetBrains Mono';font-size:12px;letter-spacing:0.05em;
+    background:var(--cyan);color:var(--navy-deep);
+    padding:9px 16px;border-radius:var(--radius);font-weight:500;
+    white-space:nowrap;
+  }
+  .nav-cta:hover{background:#33c3e6;}
+  .burger{display:none;background:none;border:none;color:var(--text);font-size:24px;cursor:pointer;}
+  @media (max-width:760px){
+    .nav-links{display:none;}
+    .burger{display:block;}
+  }
+
+  /* ---------- HERO ---------- */
+  header.hero{
+    padding:96px 0 64px;
+    position:relative;
+    overflow:hidden;
+    background:
+      radial-gradient(ellipse 900px 500px at 80% -10%, #0d2a4d 0%, transparent 60%);
+  }
+  .eyebrow{
+    font-size:12px;color:var(--cyan);margin-bottom:20px;
+    display:flex;align-items:center;gap:10px;
+  }
+  .eyebrow::before{content:"";width:26px;height:1px;background:var(--cyan);display:inline-block;}
+  h1.headline{
+    font-size:clamp(32px,5.2vw,54px);
+    line-height:1.08;
+    max-width:780px;
+    margin-bottom:22px;
+  }
+  h1.headline em{color:var(--cyan);font-style:normal;}
+  .sub{
+    font-size:17px;color:var(--text-muted);max-width:560px;margin-bottom:36px;
+  }
+  .cta-row{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:72px;}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:14px 24px;border-radius:var(--radius);
+    font-size:14px;font-weight:600;
+    transition:transform .15s ease, background .15s ease;
+  }
+  .btn-primary{background:var(--gold);color:var(--navy-deep);}
+  .btn-primary:hover{background:#ffbb52;transform:translateY(-1px);}
+  .btn-ghost{border:1px solid var(--line);color:var(--text);}
+  .btn-ghost:hover{border-color:var(--cyan);color:var(--cyan);}
+
+  /* ---------- SIGNATURE: TIMELINE ---------- */
+  .timeline-card{
+    border:1px solid var(--line);
+    background:var(--navy);
+    border-radius:6px;
+    padding:32px 28px 28px;
+  }
+  .timeline-label{font-size:11px;color:var(--text-muted);margin-bottom:28px;}
+  .timeline{
+    position:relative;
+    height:2px;background:var(--line);
+    margin:0 10px;
+  }
+  .timeline .point{
+    position:absolute;top:50%;transform:translate(-50%,-50%);
+    width:10px;height:10px;border-radius:50%;background:var(--gold);
+    box-shadow:0 0 0 6px #F2A93B22;
+  }
+  .timeline .point.mid{left:58%;}
+  .tl-flags{position:relative;height:0;}
+  .flag{
+    position:absolute;top:-64px;width:220px;
+    font-size:13px;
+  }
+  .flag .tag{font-size:10px;margin-bottom:6px;}
+  .flag.before{left:0%;color:var(--cyan);}
+  .flag.before .tag{color:var(--cyan);}
+  .flag.after{left:58%;color:#ffb0a3;transform:translateX(-8%);}
+  .flag.after .tag{color:var(--gold);}
+  .tl-bottom{display:flex;justify-content:space-between;margin-top:56px;font-size:11px;color:var(--text-muted);}
+  @media (max-width:640px){
+    .flag{position:static;width:auto;margin-bottom:18px;}
+    .tl-flags{display:flex;flex-direction:column;}
+    .timeline{display:none;}
+    .tl-bottom{display:none;}
+  }
+
+  /* ---------- SECTION SHARED ---------- */
+  section{padding:76px 0;border-top:1px solid var(--line);}
+  .section-head{max-width:640px;margin-bottom:44px;}
+  .section-head h2{font-size:clamp(24px,3vw,32px);margin-bottom:14px;}
+  .section-head p{color:var(--text-muted);font-size:15px;}
+
+  /* ---------- PROBLEMA ---------- */
+  .problem-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start;}
+  .problem-grid p{color:var(--text-muted);font-size:15px;}
+  .problem-grid p + p{margin-top:16px;}
+  @media (max-width:760px){.problem-grid{grid-template-columns:1fr;}}
+
+  /* ---------- SERVIÇOS ---------- */
+  .services{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);}
+  .service{background:var(--navy-deep);padding:28px 24px;}
+  .service .num{font-family:'JetBrains Mono';font-size:11px;color:var(--cyan);margin-bottom:20px;}
+  .service h3{font-size:18px;margin-bottom:10px;}
+  .service p{font-size:14px;color:var(--text-muted);}
+  @media (max-width:760px){.services{grid-template-columns:1fr;}}
+
+  /* ---------- OFERTA ---------- */
+  .offer{
+    background:linear-gradient(135deg,var(--navy) 0%, var(--navy-light) 100%);
+    border:1px solid var(--cyan-dim);
+    border-radius:8px;
+    padding:44px 36px;
+    position:relative;
+  }
+  .offer::before{
+    content:"OFERTA DE LANÇAMENTO";
+    font-family:'JetBrains Mono';font-size:11px;letter-spacing:0.1em;
+    color:var(--navy-deep);background:var(--gold);
+    padding:6px 12px;border-radius:3px;
+    position:absolute;top:-14px;left:36px;
+  }
+  .offer h2{font-size:26px;margin:16px 0 14px;}
+  .offer p{color:var(--text-muted);font-size:15px;max-width:600px;margin-bottom:22px;}
+  .offer-terms{list-style:none;margin-bottom:28px;}
+  .offer-terms li{
+    font-size:14px;color:var(--text);padding:9px 0;
+    border-bottom:1px solid var(--line);
+    display:flex;gap:10px;
+  }
+  .offer-terms li::before{content:"→";color:var(--gold);flex-shrink:0;}
+  .offer-terms li:last-child{border-bottom:none;}
+  .slots{font-family:'JetBrains Mono';font-size:12px;color:var(--gold);margin-bottom:20px;}
+
+  /* ---------- SOBRE ---------- */
+  .about{display:grid;grid-template-columns:1fr 1fr;gap:48px;}
+  .about-creds{list-style:none;}
+  .about-creds li{
+    font-size:13px;color:var(--text-muted);padding:10px 0 10px 20px;
+    border-left:1px solid var(--line);position:relative;
+  }
+  .about-creds li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--cyan);
+    position:absolute;left:-3.5px;top:16px;}
+  @media (max-width:760px){.about{grid-template-columns:1fr;}}
+
+  /* ---------- CONTACTO / FOOTER ---------- */
+  footer{padding:64px 0 40px;}
+  .contact-cta{
+    text-align:center;padding:56px 24px;
+    background:var(--navy);border-radius:8px;margin-bottom:56px;
+  }
+  .contact-cta h2{font-size:clamp(22px,3vw,30px);margin-bottom:14px;}
+  .contact-cta p{color:var(--text-muted);margin-bottom:28px;font-size:15px;}
+  .contact-links{display:flex;gap:28px;flex-wrap:wrap;justify-content:space-between;
+    border-top:1px solid var(--line);padding-top:28px;font-size:13px;color:var(--text-muted);}
+  .contact-links a:hover{color:var(--cyan);}
+  .foot-cols{display:flex;gap:16px;flex-wrap:wrap;}
+  .foot-note{font-size:12px;color:#5c728c;margin-top:24px;}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="logo">SAILE<span>TECH</span></div>
+    <div class="nav-links">
+      <a href="#problema">Problema</a>
+      <a href="#servicos">Serviços</a>
+      <a href="#oferta">Oferta</a>
+      <a href="#sobre">Sobre</a>
+    </div>
+    <a class="nav-cta" href="#oferta">Pedir auditoria</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow mono">Cibersegurança preventiva · Luanda, Angola</div>
+    <h1 class="headline">A maioria das empresas só chama a segurança <em>depois</em> do ataque. A sua não precisa de ser uma delas.</h1>
+    <p class="sub">A SaileTech é o departamento de segurança digital que a sua startup ou PME ainda não tem: auditorias, testes de intrusão e monitorização contínua, entregues por gente que entende a realidade angolana.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="#oferta">Quero a auditoria de lançamento</a>
+      <a class="btn btn-ghost" href="#servicos">Ver serviços</a>
+    </div>
+
+    <div class="timeline-card">
+      <div class="timeline-label mono">O momento em que a maioria age vs. o momento em que agimos</div>
+      <div class="tl-flags">
+        <div class="flag before">
+          <div class="tag mono">SaileTech</div>
+          Auditoria, pentest e monitorização, antes de haver qualquer sinal de problema.
+        </div>
+        <div class="flag after">
+          <div class="tag mono">Reação comum</div>
+          Contratar segurança depois da fuga de dados, ransomware ou invasão.
+        </div>
+      </div>
+      <div class="timeline">
+        <div class="point mid"></div>
+      </div>
+      <div class="tl-bottom">
+        <span>DIA 0: SISTEMA EM PRODUÇÃO</span>
+        <span style="color:var(--gold)">PONTO DE ATAQUE</span>
+        <span>CUSTO, DADOS E CONFIANÇA PERDIDOS</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="problema">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>O problema não é falta de perceção. É falta de acesso.</h2>
+    </div>
+    <div class="problem-grid">
+      <div>
+        <p>Bancos, fintechs, startups e PMEs em Angola sabem que precisam de segurança digital. O que falta não é consciência, é uma oferta acessível, local e de confiança.</p>
+        <p>As grandes consultoras internacionais cobram em dólares, exigem contratos mínimos elevados e raramente falam português ou entendem a infraestrutura e os orçamentos reais das empresas angolanas.</p>
+      </div>
+      <div>
+        <p>O resultado: segurança fica sempre para "depois", até acontecer um incidente. Nessa altura, o custo já não é técnico. É reputacional, é legal, e muitas vezes é tarde demais.</p>
+        <p>A SaileTech existe para preencher exatamente esse vazio: entre o que as empresas angolanas precisam e o que conseguem hoje pagar ou encontrar.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="servicos">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Três formas de começar</h2>
+      <p>Pacotes claros, sem "orçamento à medida" negociado do zero em cada conversa.</p>
+    </div>
+    <div class="services">
+      <div class="service">
+        <div class="num mono">01 · Starter</div>
+        <h3>SaileTech Starter</h3>
+        <p>Auditoria de segurança e teste de intrusão à sua aplicação web ou infraestrutura, com relatório executivo e técnico. O primeiro passo para saber onde está exposto.</p>
+      </div>
+      <div class="service">
+        <div class="num mono">02 · Watch</div>
+        <h3>SaileTech Watch</h3>
+        <p>Monitorização contínua com alertas e relatório mensal de ameaças: segurança permanente, sem precisar de montar uma equipa própria.</p>
+      </div>
+      <div class="service">
+        <div class="num mono">03 · Academy</div>
+        <h3>SaileTech Academy</h3>
+        <p>Formação da sua equipa em boas práticas de segurança, porque a maior vulnerabilidade de qualquer sistema é, quase sempre, humana.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="oferta">
+  <div class="wrap">
+    <div class="offer">
+      <h2>Auditoria de segurança a preço simbólico</h2>
+      <p>Para construir os primeiros casos reais de sucesso, a SaileTech está a selecionar um pequeno grupo de startups e PMEs angolanas para uma auditoria de segurança completa a preço simbólico.</p>
+      <ul class="offer-terms">
+        <li>Auditoria de segurança + relatório técnico e executivo do seu sistema, site ou aplicação.</li>
+        <li>Em troca, pedimos autorização para usar os resultados (anonimizados, se preferir) como estudo de caso, e um testemunho curto se ficar satisfeito.</li>
+        <li>Vagas limitadas, para garantir atenção real a cada projeto, não um processo em série.</li>
+      </ul>
+      <div class="slots mono">→ 5 vagas disponíveis nesta fase de lançamento</div>
+      <a class="btn btn-primary" href="#contacto">Reservar a minha vaga</a>
+    </div>
+  </div>
+</section>
+
+<section id="sobre">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Sobre a SaileTech</h2>
+    </div>
+    <div class="about">
+      <div>
+        <p style="color:var(--text-muted);font-size:15px;">Fundada em Luanda, a SaileTech nasce da ideia de que a segurança digital deveria ser tão acessível quanto qualquer outro serviço essencial para uma empresa que está a crescer, não um luxo reservado a quem já pode pagar consultoras internacionais.</p>
+        <p style="color:var(--text-muted);font-size:15px;margin-top:16px;">Cada auditoria, cada relatório, segue metodologia técnica internacional (OWASP, NIST) adaptada à escala e à realidade de infraestrutura das empresas angolanas.</p>
+      </div>
+      <ul class="about-creds">
+        <li>Metodologia alinhada com OWASP e NIST</li>
+        <li>Foco inicial em startups e PMEs tecnológicas em Luanda</li>
+        <li>Relatórios em português, escritos para serem entendidos por equipas técnicas e não-técnicas</li>
+        <li>Confidencialidade garantida por contrato em cada projeto</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer id="contacto">
+  <div class="wrap">
+    <div class="contact-cta">
+      <h2>Vamos falar sobre a segurança do seu sistema</h2>
+      <p>Resposta em até 24 horas. Sem compromisso.</p>
+      <a class="btn btn-primary" href="https://wa.me/244934752404" target="_blank" rel="noopener">Falar no WhatsApp</a>
+    </div>
+    <div class="contact-links">
+      <div class="foot-cols">
+        <a href="mailto:ssailetech.sh@gmail.com">ssailetech.sh@gmail.com</a>
+        <a href="https://linkedin.com/in/elias-joaquim-a575b5387" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/SaileTech-st" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://instagram.com/eliasj0aquim" target="_blank" rel="noopener">Instagram</a>
+      </div>
+      <div>Luanda, Angola</div>
+    </div>
+    <div class="foot-note">SaileTech: página pronta a partilhar.</div>
+  </div>
+</footer>
+
+</body>
+</html>
